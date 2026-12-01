@@ -57,15 +57,27 @@
     </div></div>`;
   }
 
-  const PAGE = 100; // cards drawn at a time: all of them together made a page of about 4,600 elements
-  // Every row, in the order they are listed, then the ones that match the filters and how many of those are drawn.
-  let allRows = [];
-  let view = [];
-  let drawn = PAGE;
+  // The rows on the page, in the order they are listed, so a list item and its row share an index.
+  let shown = [];
 
-  function cardHtml(row) {
-    const department = (row.custodian_department || "").trim();
-    return `
+  function renderResults(rows) {
+    const sorted = [...rows].sort((a, b) =>
+      (a.system_name || "").localeCompare(b.system_name || "")
+    );
+    shown = sorted;
+
+    const departmentCounts = new Map();
+    sorted.forEach((row) => {
+      const department = (row.custodian_department || "").trim();
+      if (!department) return;
+      departmentCounts.set(department, (departmentCounts.get(department) || 0) + 1);
+    });
+    const departments = Array.from(departmentCounts.keys()).sort((a, b) => a.localeCompare(b));
+
+    resultsEl.innerHTML = sorted
+      .map((row) => {
+        const department = (row.custodian_department || "").trim();
+        return `
           <li class="app-card" data-search-item>
             <h3 class="software-card__name mm-card__title">${escapeHtml(row.system_name || "Unnamed system")}</h3>
             ${row.system_vendor ? `<p class="software-card__vendor mm-card__byline">${escapeHtml(row.system_vendor)}</p>` : ""}
@@ -82,41 +94,8 @@
             ${copyButtons(row, row.system_name || "Unnamed system", department)}
           </li>
         `;
-  }
-
-  /** Draws the first batch of the matching rows, or the next one when `more` is set, under what is already there. */
-  function drawList(more = false) {
-    const from = more ? drawn - PAGE : 0;
-    const html = view.slice(from, drawn).map(cardHtml).join("");
-    if (more) resultsEl.insertAdjacentHTML("beforeend", html);
-    else resultsEl.innerHTML = html;
-    const left = view.length - drawn;
-    const moreRow = document.getElementById("more-row");
-    moreRow.hidden = left <= 0;
-    if (left > 0) document.getElementById("more-label").textContent = `Show more (${Math.min(PAGE, left)} of ${left.toLocaleString("en-US")} left)`;
-  }
-
-  document.getElementById("more-button").addEventListener("click", () => {
-    const from = drawn;
-    drawn += PAGE;
-    drawList(true);
-    // The button goes away with the last batch: move on to the first new system, not back to the top of the page.
-    if (document.getElementById("more-row").hidden) resultsEl.children[from]?.querySelector("summary")?.focus();
-  });
-
-  function renderResults(rows) {
-    const sorted = [...rows].sort((a, b) =>
-      (a.system_name || "").localeCompare(b.system_name || "")
-    );
-    allRows = sorted;
-
-    const departmentCounts = new Map();
-    sorted.forEach((row) => {
-      const department = (row.custodian_department || "").trim();
-      if (!department) return;
-      departmentCounts.set(department, (departmentCounts.get(department) || 0) + 1);
-    });
-    const departments = Array.from(departmentCounts.keys()).sort((a, b) => a.localeCompare(b));
+      })
+      .join("");
 
     // The column is drawn once its own file has loaded, which can be before or after the rows arrive.
     const offer = () => {
@@ -129,13 +108,13 @@
 
   // The column does the matching: filters.json names the row field the department looks at and the fields the search reads.
   function applyFilter() {
-    if (!column?.setResults || !allRows.length) return;
-    const matching = new Set(column.filter(allRows));
-    view = allRows.filter((row) => matching.has(row));
-    drawn = PAGE;
-    drawList();
-    column.updateCounts(allRows);
-    column.setResults(matching.size, matching.size ? `${matching.size} of ${allRows.length} software systems` : undefined);
+    if (!column?.setResults || !shown.length) return;
+    const matching = new Set(column.filter(shown));
+    Array.from(resultsEl.querySelectorAll("[data-search-item]")).forEach((item, index) => {
+      item.hidden = !matching.has(shown[index]);
+    });
+    column.updateCounts(shown);
+    column.setResults(matching.size, matching.size ? `${matching.size} of ${shown.length} software systems` : undefined);
   }
   column.addEventListener("marin-filter-change", applyFilter);
 

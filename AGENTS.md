@@ -12,8 +12,6 @@ This is a static, zero-build MarinOS app made from marin-app-template. It uses t
 - Preserve the app's fonts, security configuration, reporting contacts, and `.nojekyll` unless a separately scoped task changes them. Do not claim a security or accessibility review just because the shell renders those sections.
 - Keep the CSP/referrer meta block static and before resource-loading elements. After a reviewed change to `security.json`, run `python3 scripts/sync-security-meta.py --write`; never inject policies at runtime or claim header-only protection via meta tags.
 
-- Keep the page small. The list draws 100 systems at a time ("Show more", `PAGE` in `assets/app.js`); the count and the filters work on every system, drawn or not.
-
 ## Before finishing
 
 Run `bash scripts/check.sh` and, when Playwright is available, `bash scripts/check.sh --browser`. Do not claim a security or accessibility review that has not happened.

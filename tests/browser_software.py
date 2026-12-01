@@ -6,7 +6,6 @@ Run: python3 tests/browser_software.py
 """
 from __future__ import annotations
 
-import json
 import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -38,26 +37,6 @@ def require(condition, message):
 
 def titles(page):
     return page.locator("#software-results > li:visible .software-card__name").all_inner_texts()
-
-
-def batches(browser, base):
-    """A long catalog is drawn a batch at a time; the count and the filters are of every system."""
-    many = [{**FEED[0], "system_name": f"System {n:03d}", "system_vendor": "Vendor", "custodian_department": "Department of Finance"} for n in range(250)]
-    context = browser.new_context(bypass_csp=True, viewport={"width": 1200, "height": 900})
-    page = context.new_page()
-    page.route("https://data.marincounty.gov/**", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(many)))
-    page.goto(base)
-    page.wait_for_function('document.getElementById("software-results-count").textContent === "250 of 250 software systems"')
-    require(page.locator("#software-results > li").count() == 100, "The first batch is 100 cards")
-    require(page.inner_text("#more-button").strip() == "Show more (100 of 150 left)", page.inner_text("#more-button"))
-    require(page.locator("#more-button svg").count() == 1, "The button keeps its icon")
-    page.click("#more-button")
-    page.click("#more-button")
-    require(page.locator("#software-results > li").count() == 250 and not page.is_visible("#more-button"), "Show more reaches the last system, then goes")
-    page.fill("#software-search-input", "System 249")
-    page.wait_for_function('document.getElementById("software-results-count").textContent === "1 of 250 software systems"')
-    require(page.locator("#software-results > li").count() == 1 and not page.is_visible("#more-button"), "A new filter starts again with only its matches")
-    context.close()
 
 
 def run(browser, base):
@@ -130,7 +109,6 @@ def main():
         with sync_playwright() as p:
             browser = p.chromium.launch()
             run(browser, f"http://127.0.0.1:{server.server_port}/")
-            batches(browser, f"http://127.0.0.1:{server.server_port}/")
             browser.close()
     finally:
         server.shutdown()
