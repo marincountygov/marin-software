@@ -33,7 +33,7 @@
 
     <main id="main" class="container app-main">
       <!-- Keep the primary workflow first; the shell uses it as the default view. -->
-      <section id="start" data-tab-section="start" aria-label="Marin Software"><div class="search-layout"><div class="search-side" data-filter-column="filters.json" data-filter-name="software"></div><div class="search-results"><p class="search-results-count app-help-text" id="software-results-count" data-filter-results>Loading software catalog&hellip;</p><h2 class="visually-hidden">Software list</h2><ul class="search-results-list" id="software-results" aria-label="Software systems"></ul></div></div></section>
+      <section id="start" data-tab-section="start" aria-label="Marin Software"><marin-actions context="page"></marin-actions><div class="search-layout"><div class="search-side" data-filter-column="filters.json" data-filter-name="software"></div><div class="search-results"><p class="search-results-count app-help-text" id="software-results-count" data-filter-results>Loading software catalog&hellip;</p><h2 class="visually-hidden">Software list</h2><ul class="search-results-list" id="software-results" aria-label="Software systems"></ul></div></div></section>
 
       <!-- Supply app-owned content only; the shell generates sections and headings. -->
       <marin-app-info app-name="Marin Software" repo="marin-software" security-src="security.json">
