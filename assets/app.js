@@ -50,10 +50,12 @@
 
   // The rows on the page, in the order they are listed, so a list item and its row share an index.
   let shown = [];
+  const sortGroup = document.getElementById("software-sort");
 
   function renderResults(rows) {
+    const direction = sortGroup.value === "za" ? -1 : 1;
     const sorted = [...rows].sort((a, b) =>
-      (a.system_name || "").localeCompare(b.system_name || "")
+      (a.system_name || "").localeCompare(b.system_name || "") * direction
     );
     shown = sorted;
 
@@ -108,6 +110,12 @@
     column.setResults(matching.size, matching.size ? `${matching.size} of ${shown.length} software systems` : undefined);
   }
   column.addEventListener("marin-filter-change", applyFilter);
+  // The shell's Sort buttons. There are two orders by name, so a change turns the list and its rows around together.
+  sortGroup.addEventListener("marin-sort", () => {
+    const list = document.getElementById("software-results");
+    list.append(...[...list.children].reverse());
+    shown = [...shown].reverse();
+  });
 
   function showError(message) {
     countEl.textContent = message;
