@@ -71,11 +71,11 @@ def run(browser, base):
     page.wait_for_function('document.getElementById("software-results-count").textContent === "2 of 5 software systems"')
     require(titles(page) == ["Ledger Pro", "Payroll Plus"] and page.inner_text("#department-summary") == "1 selected", "A department filters, and the summary counts it")
 
-    # Nothing matches: it says so and offers Reset.
+    # Nothing matches: it says so, and the only Reset is in the filter column.
     page.fill("#software-search-input", "zzzz")
     page.wait_for_function('document.getElementById("software-results-count").textContent.startsWith("No results.")')
-    require(page.locator("#software-results-count button", has_text="Reset filters").count() == 1, "Zero results offers Reset filters")
-    page.click("#software-results-count button")
+    require(page.locator("#software-results-count button").count() == 0, "No Reset button outside the filter column")
+    page.click(f"{PANEL} [aria-label='Reset filters']")
     page.wait_for_function('document.getElementById("software-results-count").textContent.includes("5 of 5 software systems")')
 
     # A link restores search and choice; Copy link points at one system.
