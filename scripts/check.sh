@@ -44,6 +44,7 @@ python3 "$ROOT_DIR/vendor/marinos/audit-a11y.py" "$ROOT_DIR" --fail
 if command -v node >/dev/null 2>&1; then
   node --check "$ROOT_DIR/vendor/marinos/marinos.js"
   node --check "$ROOT_DIR/assets/app.js"
+  node "$ROOT_DIR/scripts/build-search-index.js" --check
   printf 'JavaScript syntax: PASS\n'
 else
   printf 'SKIP: Node is unavailable; JavaScript syntax was not checked.\n' >&2
