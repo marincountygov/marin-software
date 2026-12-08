@@ -1,0 +1,964 @@
+{
+ "schemaVersion": "1.0.0",
+ "title": "Marin Software search list",
+ "base": "https://marincountygov.github.io/marin-software/",
+ "entries": [
+  {
+   "k": "Software system",
+   "n": "AFIS",
+   "a": [
+    "Automated Fingerprint Identification System"
+   ],
+   "w": "Software system, Thales Group",
+   "d": "Fingerprint and palmprint identification for criminal identification",
+   "h": "?q=AFIS"
+  },
+  {
+   "k": "Software system",
+   "n": "AG Forward",
+   "a": [
+    "MS Access application"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "Weights & Measures and MOCA tracking and billing",
+   "h": "?q=AG%20Forward"
+  },
+  {
+   "k": "Software system",
+   "n": "ArcGIS Enterprise",
+   "w": "Software system, Esri",
+   "d": "Distribution of geographic data to County applications and the public",
+   "h": "?q=ArcGIS%20Enterprise"
+  },
+  {
+   "k": "Software system",
+   "n": "Assessment Appeals",
+   "w": "Software system, Marin County IST",
+   "d": "Manages property assessment appeal applications",
+   "h": "?q=Assessment%20Appeals"
+  },
+  {
+   "k": "Software system",
+   "n": "Binti",
+   "w": "Software system, Binti",
+   "d": "Foster and resource family applications and approvals",
+   "h": "?q=Binti"
+  },
+  {
+   "k": "Software system",
+   "n": "BMI Digital Reel",
+   "a": [
+    "Digital Reel"
+   ],
+   "w": "Software system, BMI Imaging",
+   "d": "Digital viewer for microfilmed Official Records, vital statistics and Assessor documents; public and staff search of publicly available recorded documents",
+   "h": "?q=BMI%20Digital%20Reel"
+  },
+  {
+   "k": "Software system",
+   "n": "Boards and Commissions",
+   "w": "Software system, Marin County IST",
+   "d": "Board and commission membership, vacancies and applications",
+   "h": "?q=Boards%20and%20Commissions"
+  },
+  {
+   "k": "Software system",
+   "n": "CA$H",
+   "w": "Software system, Marin County IST",
+   "d": "Courts web application for collecting fines in civil cases",
+   "h": "?q=CA%24H"
+  },
+  {
+   "k": "Software system",
+   "n": "CalAg Permits",
+   "w": "Software system, CaliCo Solutions",
+   "d": "Pesticide regulatory program: permitting, use reporting and GIS mapping",
+   "h": "?q=CalAg%20Permits"
+  },
+  {
+   "k": "Software system",
+   "n": "CAPPS",
+   "a": [
+    "CAPPS (County Assessor Personal Property System)"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "Unsecured business property assessment and valuation",
+   "h": "?q=CAPPS"
+  },
+  {
+   "k": "Software system",
+   "n": "CAPPSv2",
+   "a": [
+    "CAPPSv2 (Personal Property System – Vessels)"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "Unsecured vessel assessment and valuation",
+   "h": "?q=CAPPSv2"
+  },
+  {
+   "k": "Software system",
+   "n": "CATs",
+   "a": [
+    "CATS"
+   ],
+   "w": "Software system, CATS",
+   "d": "Legacy DOS application for County Clerk functions",
+   "h": "?q=CATs"
+  },
+  {
+   "k": "Software system",
+   "n": "ChangeGear",
+   "w": "Software system, SunView Software",
+   "d": "IT service desk issue management and knowledge base",
+   "h": "?q=ChangeGear"
+  },
+  {
+   "k": "Software system",
+   "n": "Civera",
+   "w": "Software system, Civera",
+   "d": "Hosted elections public information application",
+   "h": "?q=Civera"
+  },
+  {
+   "k": "Software system",
+   "n": "CJIS",
+   "w": "Software system, Marin County IST",
+   "d": "Justice data application",
+   "h": "?q=CJIS"
+  },
+  {
+   "k": "Software system",
+   "n": "Clinician's Gateway",
+   "w": "Software system, Krassons Inc.",
+   "d": "Replaced by SmartCare; archival access only",
+   "h": "?q=Clinician's%20Gateway"
+  },
+  {
+   "k": "Software system",
+   "n": "CODA COVID Data Management",
+   "a": [
+    "CODA"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "COVID-19 data management and state reporting (CalConnect)",
+   "h": "?q=CODA%20COVID%20Data%20Management"
+  },
+  {
+   "k": "Software system",
+   "n": "COMET Dynamic Portal",
+   "a": [
+    "Infor Dynamic Portal"
+   ],
+   "w": "Software system, Infor",
+   "d": "Customer service requests and incident reporting",
+   "h": "?q=COMET%20Dynamic%20Portal"
+  },
+  {
+   "k": "Software system",
+   "n": "COMET Hansen",
+   "a": [
+    "Infor Public Sector (Hansen)"
+   ],
+   "w": "Software system, Infor",
+   "d": "CDA software for Environmental Health, Code Enforcement, Planning and Building",
+   "h": "?q=COMET%20Hansen"
+  },
+  {
+   "k": "Software system",
+   "n": "COMPASS",
+   "w": "Software system, Marin County IST",
+   "d": "Valuation of secured real property",
+   "h": "?q=COMPASS"
+  },
+  {
+   "k": "Software system",
+   "n": "CSU Log (PES and Access Log)",
+   "a": [
+    "PES and Access Log (\"Red Book\")"
+   ],
+   "w": "Software system, Marin County Health and Human Services",
+   "d": "Data management for Psychiatric Emergency Services and the Access Contact team",
+   "h": "?q=CSU%20Log%20(PES%20and%20Access%20Log)"
+  },
+  {
+   "k": "Software system",
+   "n": "CSU Medication Tracking",
+   "a": [
+    "PES Medication Tracking"
+   ],
+   "w": "Software system, Marin County Health and Human Services",
+   "d": "Psychiatric Emergency Services medication inventory and administration tracking",
+   "h": "?q=CSU%20Medication%20Tracking"
+  },
+  {
+   "k": "Software system",
+   "n": "CUBS-RPCS",
+   "w": "Software system, Columbia Ultimate",
+   "d": "Collection of delinquent accounts receivable",
+   "h": "?q=CUBS-RPCS"
+  },
+  {
+   "k": "Software system",
+   "n": "CUPA-DMS",
+   "a": [
+    "MS Access database"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "Certified Unified Program Agency (hazardous materials) program data",
+   "h": "?q=CUPA-DMS"
+  },
+  {
+   "k": "Software system",
+   "n": "DA Deed Fraud",
+   "a": [
+    "Deed Fraud"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "Notifies current owners by letter when a deed is recorded",
+   "h": "?q=DA%20Deed%20Fraud"
+  },
+  {
+   "k": "Software system",
+   "n": "DARWIN",
+   "a": [
+    "DARWIN (District Attorney Records and Workflow Information)"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "District Attorney adult criminal case management",
+   "h": "?q=DARWIN"
+  },
+  {
+   "k": "Software system",
+   "n": "Digital Health Department",
+   "w": "Software system, Tyler Technologies",
+   "d": "Tracks Environmental Health Services work",
+   "h": "?q=Digital%20Health%20Department"
+  },
+  {
+   "k": "Software system",
+   "n": "Dominion Voting System",
+   "a": [
+    "Democracy Suite"
+   ],
+   "w": "Software system, Dominion Voting Systems",
+   "d": "Ballot tabulation for County elections",
+   "h": "?q=Dominion%20Voting%20System"
+  },
+  {
+   "k": "Software system",
+   "n": "EIMS",
+   "w": "Software system, DFM Associates",
+   "d": "Election management and voter registration",
+   "h": "?q=EIMS"
+  },
+  {
+   "k": "Software system",
+   "n": "EJUS",
+   "w": "Software system, Marin County IST",
+   "d": "Integrated justice system giving County justice partners access to bookings and DA, court and probation cases",
+   "h": "?q=EJUS"
+  },
+  {
+   "k": "Software system",
+   "n": "Electronic PreHospital Care Report (ePCR) – ESO",
+   "a": [
+    "ESO ePCR"
+   ],
+   "w": "Software system, ESO Solutions",
+   "d": "Patient care reporting for EMS and ambulance providers",
+   "h": "?q=Electronic%20PreHospital%20Care%20Report%20(ePCR)%20%E2%80%93%20ESO"
+  },
+  {
+   "k": "Software system",
+   "n": "Elite EMS ePCR",
+   "w": "Software system, ImageTrend",
+   "d": "Field patient care reports for emergency medical services",
+   "h": "?q=Elite%20EMS%20ePCR"
+  },
+  {
+   "k": "Software system",
+   "n": "Enterprise ERP",
+   "a": [
+    "Enterprise ERP powered by Munis"
+   ],
+   "w": "Software system, Tyler Technologies",
+   "d": "Financial accounting, procurement, HR and payroll",
+   "h": "?q=Enterprise%20ERP"
+  },
+  {
+   "k": "Software system",
+   "n": "eSDR (electronic Standard Data Record)",
+   "a": [
+    "eSDR"
+   ],
+   "w": "Software system, California counties' JPA (Orange County)",
+   "d": "Collects and maintains business property statement data for the assessment function",
+   "h": "?q=eSDR%20(electronic%20Standard%20Data%20Record)"
+  },
+  {
+   "k": "Software system",
+   "n": "Event Hub",
+   "w": "Software system, Event Hub",
+   "d": "County Fair vendor applications and event management",
+   "h": "?q=Event%20Hub"
+  },
+  {
+   "k": "Software system",
+   "n": "ExecuTime",
+   "a": [
+    "ExecuTime Time & Attendance"
+   ],
+   "w": "Software system, Tyler Technologies",
+   "d": "County-wide time, attendance and scheduling",
+   "h": "?q=ExecuTime"
+  },
+  {
+   "k": "Software system",
+   "n": "Fictitious Business Name (FBN)",
+   "a": [
+    "FBN"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "Public search and application for fictitious business names",
+   "h": "?q=Fictitious%20Business%20Name%20(FBN)"
+  },
+  {
+   "k": "Software system",
+   "n": "Fluence",
+   "w": "Software system, Fluence Automation",
+   "d": "Vote-by-mail ballot signature validation",
+   "h": "?q=Fluence"
+  },
+  {
+   "k": "Software system",
+   "n": "General Assistance",
+   "a": [
+    "GA"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "Tracking of public assistance for qualified HHS clients",
+   "h": "?q=General%20Assistance"
+  },
+  {
+   "k": "Software system",
+   "n": "Gideon",
+   "w": "Software system, Marin County IST",
+   "d": "Public Defender case management",
+   "h": "?q=Gideon"
+  },
+  {
+   "k": "Software system",
+   "n": "GoGov (FixItMarin)",
+   "a": [
+    "GoGov"
+   ],
+   "w": "Software system, GoGov",
+   "d": "Constituent service requests and issue reports",
+   "h": "?q=GoGov%20(FixItMarin)"
+  },
+  {
+   "k": "Software system",
+   "n": "GOLD",
+   "w": "Software system, To confirm",
+   "d": "Financial application used by CDA, Public Works and Fire",
+   "h": "?q=GOLD"
+  },
+  {
+   "k": "Software system",
+   "n": "GovDelivery",
+   "a": [
+    "GovDelivery Communications Cloud"
+   ],
+   "w": "Software system, Granicus (GovDelivery)",
+   "d": "Email and text subscriptions and public communications",
+   "h": "?q=GovDelivery"
+  },
+  {
+   "k": "Software system",
+   "n": "Granicus – Short-Term Rentals",
+   "a": [
+    "Short-term rental compliance"
+   ],
+   "w": "Software system, Granicus",
+   "d": "Short-term rental host registration and compliance",
+   "h": "?q=Granicus%20%E2%80%93%20Short-Term%20Rentals"
+  },
+  {
+   "k": "Software system",
+   "n": "Granicus OneMeeting",
+   "a": [
+    "OneMeeting"
+   ],
+   "w": "Software system, Granicus",
+   "d": "Board meeting agendas, minutes and public comment",
+   "h": "?q=Granicus%20OneMeeting"
+  },
+  {
+   "k": "Software system",
+   "n": "Granicus Streaming Video Platform",
+   "a": [
+    "BOS Online Board Meetings"
+   ],
+   "w": "Software system, Granicus",
+   "d": "Board of Supervisors online meetings",
+   "h": "?q=Granicus%20Streaming%20Video%20Platform"
+  },
+  {
+   "k": "Software system",
+   "n": "HdL Business Licenses",
+   "a": [
+    "HdL Prime"
+   ],
+   "w": "Software system, HdL Companies",
+   "d": "Business licenses and transient occupancy tax; online applications",
+   "h": "?q=HdL%20Business%20Licenses"
+  },
+  {
+   "k": "Software system",
+   "n": "Infor CDR",
+   "a": [
+    "Infor Public Sector CDR"
+   ],
+   "w": "Software system, Infor",
+   "d": "CDA permitting: Environmental Health, Code Enforcement, Planning and Building",
+   "h": "?q=Infor%20CDR"
+  },
+  {
+   "k": "Software system",
+   "n": "Intergraph Computer-Aided Dispatch (CAD)",
+   "a": [
+    "Intergraph CAD"
+   ],
+   "w": "Software system, Hexagon (formerly Intergraph)",
+   "d": "Computer-aided dispatch",
+   "h": "?q=Intergraph%20Computer-Aided%20Dispatch%20(CAD)"
+  },
+  {
+   "k": "Software system",
+   "n": "Itinio Park Reservation",
+   "a": [
+    "Itinio"
+   ],
+   "w": "Software system, Itinio",
+   "d": "Online park reservations and passes",
+   "h": "?q=Itinio%20Park%20Reservation"
+  },
+  {
+   "k": "Software system",
+   "n": "IVR Payments",
+   "a": [
+    "FIS IVR"
+   ],
+   "w": "Software system, FIS",
+   "d": "Property tax payments by phone",
+   "h": "?q=IVR%20Payments"
+  },
+  {
+   "k": "Software system",
+   "n": "Jail ReEntry CMS",
+   "w": "Software system, Marin County IST",
+   "d": "Case management for the jail re-entry program (Sheriff, Probation, HHS)",
+   "h": "?q=Jail%20ReEntry%20CMS"
+  },
+  {
+   "k": "Software system",
+   "n": "Jotform",
+   "w": "Software system, Jotform",
+   "d": "County-wide online forms",
+   "h": "?q=Jotform"
+  },
+  {
+   "k": "Software system",
+   "n": "JUMP",
+   "w": "Software system, Jump Technology Services",
+   "d": "Adult Protective Services case management (cloud)",
+   "h": "?q=JUMP"
+  },
+  {
+   "k": "Software system",
+   "n": "JURIS",
+   "w": "Software system, Marin County IST",
+   "d": "Web application for minor traffic offenses",
+   "h": "?q=JURIS"
+  },
+  {
+   "k": "Software system",
+   "n": "Juvenile Case Management (DA)",
+   "a": [
+    "FileMaker database"
+   ],
+   "w": "Software system, Claris (FileMaker)",
+   "d": "District Attorney juvenile case management",
+   "h": "?q=Juvenile%20Case%20Management%20(DA)"
+  },
+  {
+   "k": "Software system",
+   "n": "Land Development Permits Database",
+   "a": [
+    "MS Access / SQL Server"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "Land development permit tracking",
+   "h": "?q=Land%20Development%20Permits%20Database"
+  },
+  {
+   "k": "Software system",
+   "n": "Landlord Registry",
+   "w": "Software system, Marin County IST",
+   "d": "Landlord registration for County housing programs",
+   "h": "?q=Landlord%20Registry"
+  },
+  {
+   "k": "Software system",
+   "n": "LEAPS",
+   "w": "Software system, Jump Technology Services",
+   "d": "Case management for elder and dependent adult abuse (Adult Protective Services)",
+   "h": "?q=LEAPS"
+  },
+  {
+   "k": "Software system",
+   "n": "Live Scan Fingerprinting",
+   "a": [
+    "Live Scan"
+   ],
+   "w": "Software system, Thales Group",
+   "d": "Captures fingerprints and submits them to AFIS and the state DOJ for background checks",
+   "h": "?q=Live%20Scan%20Fingerprinting"
+  },
+  {
+   "k": "Software system",
+   "n": "Marin Center Ticketing Software",
+   "a": [
+    "Ticketing Software"
+   ],
+   "w": "Software system, Select Systems",
+   "d": "Marin Center ticket sales",
+   "h": "?q=Marin%20Center%20Ticketing%20Software"
+  },
+  {
+   "k": "Software system",
+   "n": "Marin County Sheriff Appointments",
+   "a": [
+    "Sheriff Appointments"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "Public scheduling of Live Scan fingerprint appointments",
+   "h": "?q=Marin%20County%20Sheriff%20Appointments"
+  },
+  {
+   "k": "Software system",
+   "n": "Marin Organic Certified Agriculture (MOCA)",
+   "a": [
+    "MOCA"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "Organic certification inspection tracking",
+   "h": "?q=Marin%20Organic%20Certified%20Agriculture%20(MOCA)"
+  },
+  {
+   "k": "Software system",
+   "n": "Microsoft Bookings (HHS)",
+   "a": [
+    "Microsoft Bookings"
+   ],
+   "w": "Software system, Microsoft",
+   "d": "Public appointment booking for HHS services",
+   "h": "?q=Microsoft%20Bookings%20(HHS)"
+  },
+  {
+   "k": "Software system",
+   "n": "MTU Online",
+   "w": "Software system, Marin County IST",
+   "d": "Repository for Medical Therapy Unit data",
+   "h": "?q=MTU%20Online"
+  },
+  {
+   "k": "Software system",
+   "n": "Navrisk",
+   "w": "Software system, David Corp.",
+   "d": "Processes insurance claims the County pays",
+   "h": "?q=Navrisk"
+  },
+  {
+   "k": "Software system",
+   "n": "NEOGOV",
+   "w": "Software system, NEOGOV",
+   "d": "Job posting and recruitment",
+   "h": "?q=NEOGOV"
+  },
+  {
+   "k": "Software system",
+   "n": "NextRequest",
+   "w": "Software system, CivicPlus (NextRequest)",
+   "d": "Public records request portal",
+   "h": "?q=NextRequest"
+  },
+  {
+   "k": "Software system",
+   "n": "Noble Probation Case Management",
+   "a": [
+    "Noble Pretrial and Noble applications for Odyssey and Prism"
+   ],
+   "w": "Software system, Noble",
+   "d": "Pretrial services and probation case management",
+   "h": "?q=Noble%20Probation%20Case%20Management"
+  },
+  {
+   "k": "Software system",
+   "n": "ODYSSEY",
+   "a": [
+    "Case Management System"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "Juvenile Probation and Juvenile Hall case management",
+   "h": "?q=ODYSSEY"
+  },
+  {
+   "k": "Software system",
+   "n": "Omnis (Assessor)",
+   "a": [
+    "Omnis Studio"
+   ],
+   "w": "Software system, Omnis Software",
+   "d": "Assessment of leasehold improvements and possessory interests",
+   "h": "?q=Omnis%20(Assessor)"
+  },
+  {
+   "k": "Software system",
+   "n": "OnBase",
+   "w": "Software system, Hyland",
+   "d": "County-wide enterprise content management",
+   "h": "?q=OnBase"
+  },
+  {
+   "k": "Software system",
+   "n": "OneRain",
+   "a": [
+    "Contrail"
+   ],
+   "w": "Software system, OneRain Inc.",
+   "d": "Rainfall and water data from County gauges, for internal and public use",
+   "h": "?q=OneRain"
+  },
+  {
+   "k": "Software system",
+   "n": "Outpatient Medication Tracking",
+   "w": "Software system, Marin County Health and Human Services",
+   "d": "Medication inventory tracking for MHSUS outpatient clinics",
+   "h": "?q=Outpatient%20Medication%20Tracking"
+  },
+  {
+   "k": "Software system",
+   "n": "Panosoft",
+   "w": "Software system, Panoramic Software",
+   "d": "Public Guardian client and fiscal management (SaaS)",
+   "h": "?q=Panosoft"
+  },
+  {
+   "k": "Software system",
+   "n": "PAS",
+   "a": [
+    "Case Management System"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "Probation fees and fines payment processing",
+   "h": "?q=PAS"
+  },
+  {
+   "k": "Software system",
+   "n": "Patagonia Health",
+   "a": [
+    "Patagonia Health EHR"
+   ],
+   "w": "Software system, Patagonia Health, Inc.",
+   "d": "HHS electronic health records",
+   "h": "?q=Patagonia%20Health"
+  },
+  {
+   "k": "Software system",
+   "n": "Performance Excellence Program",
+   "a": [
+    "TalentQuest"
+   ],
+   "w": "Software system, TalentQuest",
+   "d": "Employee performance and training records",
+   "h": "?q=Performance%20Excellence%20Program"
+  },
+  {
+   "k": "Software system",
+   "n": "Phytosanitary Certificate Issuance & Tracking System (PCIT)",
+   "a": [
+    "PCIT (web)"
+   ],
+   "w": "Software system, USDA",
+   "d": "Inspection and export certification of agricultural products",
+   "h": "?q=Phytosanitary%20Certificate%20Issuance%20%26%20Tracking%20System%20(PCIT)"
+  },
+  {
+   "k": "Software system",
+   "n": "PKOS Incidents",
+   "a": [
+    "Parks and Open Space Incidents"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "Parks incident reporting",
+   "h": "?q=PKOS%20Incidents"
+  },
+  {
+   "k": "Software system",
+   "n": "Polimorphic",
+   "w": "Software system, Polimorphic",
+   "d": "AI search and chat on the County website",
+   "h": "?q=Polimorphic"
+  },
+  {
+   "k": "Software system",
+   "n": "PRISM",
+   "a": [
+    "Case Management System"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "Adult Probation case management",
+   "h": "?q=PRISM"
+  },
+  {
+   "k": "Software system",
+   "n": "ProLaw",
+   "w": "Software system, Thomson Reuters",
+   "d": "County Counsel legal matter management",
+   "h": "?q=ProLaw"
+  },
+  {
+   "k": "Software system",
+   "n": "Public Surplus",
+   "w": "Software system, Public Surplus",
+   "d": "Online sales of tax-defaulted property",
+   "h": "?q=Public%20Surplus"
+  },
+  {
+   "k": "Software system",
+   "n": "Recorder Order Management",
+   "w": "Software system, Marin County IST",
+   "d": "Orders for copies of recorded documents",
+   "h": "?q=Recorder%20Order%20Management"
+  },
+  {
+   "k": "Software system",
+   "n": "Remittance Processor",
+   "a": [
+    "RTLFirst suite (check processing, QuickClear, banking, scanning and imaging)"
+   ],
+   "w": "Software system, RT Lawrence",
+   "d": "Processing of incoming checks and tax payments",
+   "h": "?q=Remittance%20Processor"
+  },
+  {
+   "k": "Software system",
+   "n": "Restaurant Inspection (EHS)",
+   "w": "Software system, Marin County IST",
+   "d": "Environmental Health restaurant inspections",
+   "h": "?q=Restaurant%20Inspection%20(EHS)"
+  },
+  {
+   "k": "Software system",
+   "n": "RevQ+",
+   "w": "Software system, To confirm",
+   "d": "Automated collections for court fines and fees and for delinquent taxes and tax sales",
+   "h": "?q=RevQ%2B"
+  },
+  {
+   "k": "Software system",
+   "n": "RiiMS – Recorder Management",
+   "a": [
+    "RiiMS"
+   ],
+   "w": "Software system, Sun Ridge Systems",
+   "d": "Recorder land records and vital statistics; official records index",
+   "h": "?q=RiiMS%20%E2%80%93%20Recorder%20Management"
+  },
+  {
+   "k": "Software system",
+   "n": "Samaritan",
+   "w": "Software system, Samaritan",
+   "d": "County volunteer program management (hosted)",
+   "h": "?q=Samaritan"
+  },
+  {
+   "k": "Software system",
+   "n": "SAP MERIT",
+   "a": [
+    "MERIT"
+   ],
+   "w": "Software system, SAP",
+   "d": "Shared application used by CDA, Public Works and Fire",
+   "h": "?q=SAP%20MERIT"
+  },
+  {
+   "k": "Software system",
+   "n": "Secure E-Lien",
+   "w": "Software system, To confirm",
+   "d": "Electronic lien filing",
+   "h": "?q=Secure%20E-Lien"
+  },
+  {
+   "k": "Software system",
+   "n": "Secure ERDS",
+   "a": [
+    "SECURE ERDS"
+   ],
+   "w": "Software system, Orange County (multi-county JPA)",
+   "d": "Multi-county electronic recording delivery system",
+   "h": "?q=Secure%20ERDS"
+  },
+  {
+   "k": "Software system",
+   "n": "SEERStat",
+   "a": [
+    "SEER*Stat"
+   ],
+   "w": "Software system, National Cancer Institute",
+   "d": "Access to cancer surveillance statistics",
+   "h": "?q=SEERStat"
+  },
+  {
+   "k": "Software system",
+   "n": "ShareCare",
+   "w": "Software system, The Echo Group",
+   "d": "Replaced by SmartCare; archival access only",
+   "h": "?q=ShareCare"
+  },
+  {
+   "k": "Software system",
+   "n": "SharePoint",
+   "w": "Software system, Microsoft",
+   "d": "Portal and intranet",
+   "h": "?q=SharePoint"
+  },
+  {
+   "k": "Software system",
+   "n": "ShoWare",
+   "a": [
+    "Ticket Suite (box office, online, mobile)"
+   ],
+   "w": "Software system, ShoWare",
+   "d": "Ticketing, events calendar and donations",
+   "h": "?q=ShoWare"
+  },
+  {
+   "k": "Software system",
+   "n": "ShoWorks",
+   "w": "Software system, ShoWorks",
+   "d": "County Fair exhibitor entry management",
+   "h": "?q=ShoWorks"
+  },
+  {
+   "k": "Software system",
+   "n": "Sitecore CMS",
+   "w": "Software system, Sitecore",
+   "d": "Web content management",
+   "h": "?q=Sitecore%20CMS"
+  },
+  {
+   "k": "Software system",
+   "n": "SmartCare",
+   "a": [
+    "SmartCare EHR"
+   ],
+   "w": "Software system, Streamline Healthcare",
+   "d": "Behavioral health electronic health record (replaces ShareCare and Clinician's Gateway)",
+   "h": "?q=SmartCare"
+  },
+  {
+   "k": "Software system",
+   "n": "SouthTech Marriage License",
+   "a": [
+    "ClerkDocs"
+   ],
+   "w": "Software system, SouthTech Systems",
+   "d": "Registration, indexing and retrieval of marriage documents",
+   "h": "?q=SouthTech%20Marriage%20License"
+  },
+  {
+   "k": "Software system",
+   "n": "Sweeps",
+   "w": "Software system, Marin County IST",
+   "d": "Environmental Health Services database",
+   "h": "?q=Sweeps"
+  },
+  {
+   "k": "Software system",
+   "n": "SWETE",
+   "w": "Software system, Marin County IST",
+   "d": "Environmental Health Services database",
+   "h": "?q=SWETE"
+  },
+  {
+   "k": "Software system",
+   "n": "TAPIS",
+   "w": "Software system, Marin County IST",
+   "d": "Property assessment, tax billing, collection and distribution",
+   "h": "?q=TAPIS"
+  },
+  {
+   "k": "Software system",
+   "n": "Tax Exemptions Public",
+   "w": "Software system, Marin County IST",
+   "d": "Public inquiries and applications for property tax exemptions",
+   "h": "?q=Tax%20Exemptions%20Public"
+  },
+  {
+   "k": "Software system",
+   "n": "Tax Payments (Web)",
+   "a": [
+    "Pay Tax Online"
+   ],
+   "w": "Software system, Marin County IST; payments processed by FIS",
+   "d": "Online property tax bill retrieval and payment",
+   "h": "?q=Tax%20Payments%20(Web)"
+  },
+  {
+   "k": "Software system",
+   "n": "Tiburon",
+   "a": [
+    "Tiburon Total Command RMS"
+   ],
+   "w": "Software system, CentralSquare Technologies (formerly TriTech)",
+   "d": "Law enforcement records and jail management",
+   "h": "?q=Tiburon"
+  },
+  {
+   "k": "Software system",
+   "n": "Transient Occupancy Tax",
+   "a": [
+    "TOT"
+   ],
+   "w": "Software system, Marin County IST",
+   "d": "Transient occupancy tax processing",
+   "h": "?q=Transient%20Occupancy%20Tax"
+  },
+  {
+   "k": "Software system",
+   "n": "Ungerboeck",
+   "a": [
+    "Ungerboeck for Venues"
+   ],
+   "w": "Software system, Ungerboeck Software International",
+   "d": "Venue management",
+   "h": "?q=Ungerboeck"
+  },
+  {
+   "k": "Software system",
+   "n": "VetPro",
+   "w": "Software system, Panoramic Software",
+   "d": "Veterans Services client data management (SaaS)",
+   "h": "?q=VetPro"
+  },
+  {
+   "k": "Software system",
+   "n": "WebEOC",
+   "w": "Software system, Juvare (formerly Intermedix)",
+   "d": "Emergency event management",
+   "h": "?q=WebEOC"
+  }
+ ]
+}
