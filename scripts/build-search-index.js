@@ -14,22 +14,15 @@ const BASE = "https://marincountygov.github.io/marin-software/";
 const API_URL = fs.readFileSync(path.join(__dirname, "..", "assets", "app.js"), "utf8").match(/const API_URL = "([^"]+)"/)[1];
 const LIMIT = Number(new URL(API_URL).searchParams.get("$limit"));
 
-// Opens the page with the name in its search box, like a card's Share link.
-const address = (name) => `?q=${encodeURIComponent(name)}`;
-
-const clean = (value) => String(value || "").replace(/\s+/g, " ").trim();
+// The same ids the page gives each system, so a result opens the system's own page.
+const { address, systemsFrom } = require("../assets/systems.js");
 
 function entriesFrom(rows) {
-  return rows
-    .map((row) => {
-      const name = clean(row.system_name);
-      const vendor = clean(row.system_vendor);
-      const product = clean(row.system_product);
-      const purpose = clean(row.system_purpose);
+  return systemsFrom(rows)
+    .map(({ id, system_name: name, system_vendor: vendor, system_product: product, system_purpose: purpose }) => {
       // The vendor is not another name: "IST" should find the department before each system it made.
-      return { k: "Software system", n: name, ...(product && product !== name ? { a: [product] } : {}), ...(vendor ? { w: `Software system, ${vendor}` } : {}), ...(purpose ? { d: purpose } : {}), h: address(name) };
+      return { k: "Software system", n: name, ...(product && product !== name ? { a: [product] } : {}), ...(vendor ? { w: `Software system, ${vendor}` } : {}), ...(purpose ? { d: purpose } : {}), h: address(id) };
     })
-    .filter((entry) => entry.n)
     .sort((a, b) => a.n.localeCompare(b.n, "en"));
 }
 
@@ -37,11 +30,11 @@ function check(doc) {
   const problems = [];
   if (doc.base !== BASE) problems.push(`base is not ${BASE}`);
   if (!Array.isArray(doc.entries) || !doc.entries.length) problems.push("there are no entries");
-  const names = new Set();
+  const addresses = new Set();
   for (const entry of doc.entries || []) {
-    if (entry.k !== "Software system" || !entry.n || entry.h !== address(entry.n)) problems.push(`bad entry: ${JSON.stringify(entry)}`);
-    if (names.has(entry.n)) problems.push(`listed twice: ${entry.n}`);
-    names.add(entry.n);
+    if (entry.k !== "Software system" || !entry.n || !/^\?system=[a-z0-9-]+$/.test(entry.h)) problems.push(`bad entry: ${JSON.stringify(entry)}`);
+    if (addresses.has(entry.h)) problems.push(`listed twice: ${entry.n}`);
+    addresses.add(entry.h);
   }
   return problems;
 }

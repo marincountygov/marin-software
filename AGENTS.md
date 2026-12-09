@@ -12,6 +12,9 @@ This is a static, zero-build MarinOS app made from marin-app-template. It uses t
 - Preserve the app's fonts, security configuration, reporting contacts, and `.nojekyll` unless a separately scoped task changes them. Do not claim a security or accessibility review just because the shell renders those sections.
 - Keep the CSP/referrer meta block static and before resource-loading elements. After a reviewed change to `security.json`, run `python3 scripts/sync-security-meta.py --write`; never inject policies at runtime or claim header-only protection via meta tags.
 
+- The shell draws the cards (`marinCards`) and a system's page (`?system=`, `marinRecordPage`); `cardOf` and `pageOf` in `assets/app.js` say what is on each. Their layout is Marin UI's ("The page of a thing" in its `docs/components.md`): change it there, not here.
+- A system's id is its name (`assets/systems.js`). The dataset has no id, and the portal's row ids change each time the County publishes it. There is no Compare: the fields are text.
+
 ## Before finishing
 
 Run `bash scripts/check.sh` and, when Playwright is available, `bash scripts/check.sh --browser`. Do not claim a security or accessibility review that has not happened.

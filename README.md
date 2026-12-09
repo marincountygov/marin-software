@@ -15,7 +15,7 @@ This app used to be a tool inside Marin Docs. Its old address there forwards her
 
 ## MarinOS search
 
-`search-index.json` is the list MarinOS search reads (the `searchIndex` of this app's catalog entry in `marin-os`): every software system, with its vendor, product and purpose. Each result opens this app with the name in the search box. The list is a saved copy of the dataset's names, so run `node scripts/build-search-index.js` to update it when the dataset changes. `scripts/check.sh` checks the file without the network.
+`search-index.json` is the list MarinOS search reads (the `searchIndex` of this app's catalog entry in `marin-os`): every software system, with its vendor, product and purpose. Each result opens the system's own page. The list is a saved copy of the dataset's names, so run `node scripts/build-search-index.js` to update it when the dataset changes. `scripts/check.sh` checks the file without the network.
 
 ## Run locally
 
