@@ -1,37 +1,6 @@
 /*
-  Search results list. The panel, search field and filter groups are the shell's.
+  Search results list. The panel, search field, filter groups, cards and a system's page are the shell's.
 */
 .search-results-count {
   margin: 0 0 1rem;
 }
-
-.software-card__details {
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--app-border);
-}
-
-.software-card__details summary {
-  color: var(--app-accent);
-  font-size: 0.875rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.mini-dl {
-  margin: 0.4rem 0 0;
-}
-
-.mini-dl dt {
-  font-weight: 700;
-}
-
-.mini-dl dt,
-.mini-dl dd {
-  display: inline;
-}
-
-.mini-dl dd {
-  margin-left: 0.35rem;
-}
-

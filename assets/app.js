@@ -1,19 +1,21 @@
+/* The County's catalog of enterprise software, from public County open data.
+   The shell draws the cards (marinCards) and a system's page (?system=) (marinRecordPage). */
 (() => {
+  "use strict";
+  const Core = window.MarinSoftware;
   const API_URL = "https://data.marincounty.gov/resource/ihh2-e4ix.json?$limit=1000";
+  const SOURCE = { text: "Catalog of Enterprise Software SB272, Marin County open data", href: "https://data.marincounty.gov/d/ihh2-e4ix" };
   const CACHE_KEY = "software-catalog-cache-v1";
   const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
-
-  const resultsEl = document.getElementById("software-results");
-  const countEl = document.getElementById("software-results-count");
+  const $ = (id) => document.getElementById(id);
+  const list = $("software-list");
+  const page = $("software-page");
+  const sortGroup = $("software-sort");
   // The filter column is drawn by the shell from filters.json. This app supplies the departments (counted from the
-  // rows) and does the matching; the column keeps the search, the choices, the address and the result message.
+  // rows); the column keeps the search, the choices, the address and the result message.
   const column = document.querySelector("[data-filter-column]");
-
-  function escapeHtml(value) {
-    return String(value || "").replace(/[&<>"']/g, (char) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char])
-    );
-  }
+  let systems = [];
+  let drawn = false; // the list on the page matches the filters and the sort
 
   function readCache(ignoreTtl) {
     try {
@@ -36,111 +38,104 @@
     }
   }
 
-  function detailRow(label, value) {
-    if (!value) return "";
-    return `<dl class="mini-dl"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></dl>`;
-  }
-
-  // Each card's Copy and Share come from the shell's action buttons (<marin-actions context="card">). Copy link opens this page
-  // filtered to the one system.
-  function cardActions(name) {
-    const link = `${window.location.origin}${window.location.pathname}?q=${encodeURIComponent(name)}`;
-    return `<marin-actions context="card" item="${escapeHtml(name)}" url="${escapeHtml(link)}"></marin-actions>`;
-  }
-
-  // The rows on the page, in the order they are listed, so a list item and its row share an index.
-  let shown = [];
-  const sortGroup = document.getElementById("software-sort");
-
-  function renderResults(rows) {
-    const direction = sortGroup.value === "za" ? -1 : 1;
-    const sorted = [...rows].sort((a, b) =>
-      (a.system_name || "").localeCompare(b.system_name || "") * direction
-    );
-    shown = sorted;
-
-    const departmentCounts = new Map();
-    sorted.forEach((row) => {
-      const department = (row.custodian_department || "").trim();
-      if (!department) return;
-      departmentCounts.set(department, (departmentCounts.get(department) || 0) + 1);
-    });
-    const departments = Array.from(departmentCounts.keys()).sort((a, b) => a.localeCompare(b));
-
-    resultsEl.innerHTML = sorted
-      .map((row) => {
-        const department = (row.custodian_department || "").trim();
-        return `
-          <li class="app-card" data-search-item>
-            <h3 class="software-card__name mm-card__title">${escapeHtml(row.system_name || "Unnamed system")}</h3>
-            ${row.system_vendor ? `<p class="software-card__vendor mm-card__byline">${escapeHtml(row.system_vendor)}</p>` : ""}
-            ${row.system_purpose ? `<p class="software-card__purpose mm-card__text">${escapeHtml(row.system_purpose)}</p>` : ""}
-            <details class="software-card__details">
-              <summary>More details</summary>
-              ${detailRow("System / product", row.system_product)}
-              ${detailRow("Data category", row.data_category)}
-              ${detailRow("Custodian department", department)}
-              ${detailRow("Data custodian", row.data_custodian)}
-              ${detailRow("Collection frequency", row.data_collection_frequency)}
-              ${detailRow("Update frequency", row.data_update_frequency)}
-            </details>
-            ${cardActions(row.system_name || "Unnamed system")}
-          </li>
-        `;
-      })
-      .join("");
-
-    // The column is drawn once its own file has loaded, which can be before or after the rows arrive.
-    const offer = () => {
-      column.setOptions("department", departments.map((department) => ({ value: department, label: department, count: departmentCounts.get(department) })));
-      applyFilter();
-    };
-    if (column.setOptions) offer();
-    else column.addEventListener("marin-filter-ready", offer, { once: true });
-  }
-
-  // The column does the matching: filters.json names the row field the department looks at and the fields the search reads.
-  function applyFilter() {
-    if (!column?.setResults || !shown.length) return;
-    const matching = new Set(column.filter(shown));
-    Array.from(resultsEl.querySelectorAll("[data-search-item]")).forEach((item, index) => {
-      item.hidden = !matching.has(shown[index]);
-    });
-    column.updateCounts(shown);
-    column.setResults(matching.size, matching.size ? `${matching.size} of ${shown.length} software systems` : undefined);
-  }
-  column.addEventListener("marin-filter-change", applyFilter);
-  // The shell's Sort buttons. There are two orders by name, so a change turns the list and its rows around together.
-  sortGroup.addEventListener("marin-sort", () => {
-    const list = document.getElementById("software-results");
-    list.append(...[...list.children].reverse());
-    shown = [...shown].reverse();
+  const cardOf = (system) => ({
+    id: system.id,
+    name: system.system_name,
+    href: Core.address(system.id),
+    detail: system.system_vendor,
+    text: system.system_purpose,
   });
 
-  function showError(message) {
-    countEl.textContent = message;
+  // What is on a system's page; the shell draws it.
+  const pageOf = (system) => ({
+    name: system.system_name,
+    facts: [
+      ["Vendor", system.system_vendor],
+      ["System / product", system.system_product],
+      ["Purpose", system.system_purpose],
+      ["Data category", system.data_category],
+      ["Custodian department", system.custodian_department],
+      ["Data custodian", system.data_custodian],
+      ["Collection frequency", system.data_collection_frequency],
+      ["Update frequency", system.data_update_frequency],
+    ],
+    source: SOURCE,
+    fileName: `marin-software-${system.id}`,
+  });
+
+  // The column does the matching: filters.json names the row field the department looks at and the fields the search reads.
+  function drawList() {
+    drawn = Boolean(column?.setResults) && systems.length > 0 && !list.hidden;
+    if (!drawn) return; // a system's page is on show, or the column is not ready: the list is drawn when it is
+    const direction = sortGroup.value === "za" ? -1 : 1;
+    const matching = column.filter(systems).sort((a, b) => a.system_name.localeCompare(b.system_name) * direction);
+    $("software-results").innerHTML = window.marinCards(matching.map(cardOf));
+    column.updateCounts(systems);
+    column.setResults(matching.length, matching.length ? `${matching.length} of ${systems.length} software systems` : undefined);
   }
 
-  const cached = readCache(false);
-  if (cached) {
-    renderResults(cached);
-  } else {
+  function offerDepartments() {
+    const counts = new Map();
+    systems.forEach(({ custodian_department: department }) => {
+      if (department) counts.set(department, (counts.get(department) || 0) + 1);
+    });
+    const departments = [...counts.keys()].sort((a, b) => a.localeCompare(b));
+    column.setOptions("department", departments.map((department) => ({ value: department, label: department, count: counts.get(department) })));
+    drawList();
+  }
+
+  function show(rows) {
+    systems = Core.systemsFrom(rows);
+    $("software-loading").hidden = true;
+    // The column is drawn once its own file has loaded, which can be before or after the rows arrive.
+    if (column.setOptions) offerDepartments();
+    else column.addEventListener("marin-filter-ready", offerDepartments, { once: true });
+    // The list stays as it was behind a page, so Back finds the same cards; it is drawn here only when the visit began on a page.
+    page.addEventListener("marin-record-page", (event) => {
+      if (event.detail.id === null && !drawn) drawList();
+    });
+    window.marinRecordPage({
+      list,
+      page,
+      param: "system",
+      noun: ["software system", "software systems"],
+      find: (id) => systems.find((system) => system.id === id),
+      draw: pageOf,
+    });
+  }
+
+  function showError() {
+    const message = "Could not load the software catalog right now. Try reloading the page.";
+    $("software-results-count").textContent = message;
+    $("software-loading").textContent = message; // what shows when the visit began on a system's page
+  }
+
+  function load() {
+    const cached = readCache(false);
+    if (cached) {
+      show(cached);
+      return;
+    }
+    $("software-loading").hidden = !list.hidden; // the list has its own line
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
     fetch(API_URL, { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error("bad response"))))
       .then((rows) => {
         writeCache(rows);
-        renderResults(rows);
+        return rows;
       })
-      .catch(() => {
-        const stale = readCache(true);
-        if (stale) {
-          renderResults(stale);
-        } else {
-          showError("Could not load the software catalog right now. Try reloading the page.");
-        }
-      })
+      .catch(() => readCache(true))
+      .then((rows) => (rows ? show(rows) : showError()))
       .finally(() => clearTimeout(timeout));
   }
+
+  column.addEventListener("marin-filter-change", drawList);
+  sortGroup.addEventListener("marin-sort", drawList);
+
+  // A link to a system does not show the list while the rows load.
+  list.hidden = new URLSearchParams(window.location.search).has("system");
+  // The shell draws the header first: the page of a system changes the header's h1.
+  if (document.readyState === "complete") load();
+  else document.addEventListener("DOMContentLoaded", load, { once: true });
 })();
