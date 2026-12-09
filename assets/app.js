@@ -71,7 +71,7 @@
     const matching = column.filter(systems).sort((a, b) => a.system_name.localeCompare(b.system_name) * direction);
     $("software-results").innerHTML = window.marinCards(matching.map(cardOf));
     column.updateCounts(systems);
-    column.setResults(matching.length, matching.length ? `${matching.length} of ${systems.length} software systems` : undefined);
+    column.setResults(matching.length);
   }
 
   function offerDepartments() {
@@ -106,7 +106,7 @@
 
   function showError() {
     const message = "Could not load the software catalog right now. Try reloading the page.";
-    $("software-results-count").textContent = message;
+    $("software-results-count").message?.(message);
     $("software-loading").textContent = message; // what shows when the visit began on a system's page
   }
 

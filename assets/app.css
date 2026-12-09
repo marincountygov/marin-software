@@ -1,6 +1,3 @@
 /*
-  Search results list. The panel, search field, filter groups, cards and a system's page are the shell's.
+  The app's own styles. The panel, search field, filter groups, results line, cards and a system's page are the shell's.
 */
-.search-results-count {
-  margin: 0 0 1rem;
-}

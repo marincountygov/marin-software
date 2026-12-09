@@ -7,7 +7,7 @@ Marin Software lets County of Marin staff search the County of Marin's SB272 cat
 - `index.html`: the app page
 - `assets/app.js`: loads the dataset, keeps a short-lived copy in the browser, and draws the results
 - `assets/search-layout.js`: the search and filter behavior (search text, filter groups, the address, the result count)
-- `assets/app.css`: the look of the result list
+- `assets/app.css`: the app's own styles (none yet; the list and its parts are the shell's)
 - `vendor/`: the installed MarinOS App Shell
 - `security.json`: the security profile; the Content Security Policy in `index.html` is generated from it with `python3 scripts/sync-security-meta.py --write`
 
