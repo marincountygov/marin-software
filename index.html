@@ -39,7 +39,7 @@
         <div id="software-list" class="search-layout">
           <div class="search-side" data-filter-column="filters.json" data-filter-name="software"></div>
           <div class="search-results">
-            <p class="search-results-count app-help-text" id="software-results-count" data-filter-results>Loading Marin Software…</p>
+            <marin-results id="software-results-count" for="#software-results"></marin-results>
             <div class="action-toolbar"><marin-sort id="software-sort" for="#software-results" choices="az za"></marin-sort><marin-actions context="page" for="#software-results"></marin-actions></div>
             <h2 class="visually-hidden">Software list</h2>
             <ul class="search-results-list" id="software-results" aria-label="Software systems"></ul>

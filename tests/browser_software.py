@@ -48,7 +48,7 @@ def run(browser, base):
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.route("https://data.marincounty.gov/**", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(FEED)))
     page.goto(base)
-    page.wait_for_function('document.getElementById("software-results-count").textContent === "5 of 5 software systems"')
+    page.wait_for_function('() => document.getElementById("software-results-count")?.lineText?.() === "5 results"')
 
     # The column comes from filters.json: the words are the file's, and nothing is hand-written in the page.
     require(page.inner_text(f"{PANEL}-title") == "Filter" and page.inner_text(f"{PANEL} .search-input-field label") == "Search", "Title and search label")
@@ -60,7 +60,7 @@ def run(browser, base):
 
     # Search, address, and Reset.
     page.fill("#software-search-input", "ledger")
-    page.wait_for_function('document.getElementById("software-results-count").textContent === "1 of 5 software systems"')
+    page.wait_for_function('() => document.getElementById("software-results-count")?.lineText?.()?.startsWith("1 result")')
     require(titles(page) == ["Ledger Pro"] and "q=ledger" in page.url, "Search filters and reaches the address")
     page.click(f"{PANEL} .action-button")
     require(len(titles(page)) == 5 and "q=" not in page.url, "Reset restores the list and clears the address")
@@ -68,15 +68,15 @@ def run(browser, base):
     # A department choice.
     page.click("#department-summary")
     page.check("#department-options input[value='Department of Finance']")
-    page.wait_for_function('document.getElementById("software-results-count").textContent === "2 of 5 software systems"')
+    page.wait_for_function('() => document.getElementById("software-results-count")?.lineText?.()?.startsWith("2 results")')
     require(titles(page) == ["Ledger Pro", "Payroll Plus"] and page.inner_text("#department-summary") == "1 selected", "A department filters, and the summary counts it")
 
     # Nothing matches: it says so, and the only Reset is in the filter column.
     page.fill("#software-search-input", "zzzz")
-    page.wait_for_function('document.getElementById("software-results-count").textContent.startsWith("No results.")')
+    page.wait_for_function('() => document.getElementById("software-results-count")?.lineText?.()?.startsWith("0 results")')
     require(page.locator("#software-results-count button").count() == 0, "No Reset button outside the filter column")
     page.click(f"{PANEL} [aria-label='Reset filters']")
-    page.wait_for_function('document.getElementById("software-results-count").textContent.includes("5 of 5 software systems")')
+    page.wait_for_function('() => document.getElementById("software-results-count")?.lineText?.() === "5 results"')
 
     # A card: its name opens the system's page, with no accordion and no Compare.
     card = page.locator('[data-card="ledger-pro"]')
@@ -88,7 +88,7 @@ def run(browser, base):
 
     # The page has everything the accordion had; Back returns to the same list and card.
     page.fill("#software-search-input", "books")
-    page.wait_for_function('document.getElementById("software-results-count").textContent === "2 of 5 software systems"')
+    page.wait_for_function('() => document.getElementById("software-results-count")?.lineText?.()?.startsWith("2 results")')
     before = page.url
     card.locator("h3 a").click()
     page.wait_for_selector("#software-page h1")
@@ -123,14 +123,14 @@ def run(browser, base):
 
     # A link restores search and choice.
     page.goto(base + "?q=payroll&department=Department+of+Finance")
-    page.wait_for_function('document.getElementById("software-results-count").textContent === "1 of 5 software systems"')
+    page.wait_for_function('() => document.getElementById("software-results-count")?.lineText?.()?.startsWith("1 result")')
     require(titles(page) == ["Payroll Plus"] and page.input_value("#software-search-input") == "payroll", "The address restores the search")
     require(page.locator("#department-options input[value='Department of Finance']").is_checked(), "The address restores the department")
 
     # Narrow screens: the column starts closed and nothing scrolls sideways.
     page.set_viewport_size({"width": 360, "height": 800})
     page.goto(base)
-    page.wait_for_function('document.getElementById("software-results-count").textContent === "5 of 5 software systems"')
+    page.wait_for_function('() => document.getElementById("software-results-count")?.lineText?.() === "5 results"')
     require(page.get_attribute(f"{PANEL}-toggle", "aria-expanded") == "false", "Narrow screens start closed")
     require(not page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"), "No sideways scrolling at 360 px")
 
@@ -140,7 +140,7 @@ def run(browser, base):
     page.unroute("https://data.marincounty.gov/**")
     page.route("https://data.marincounty.gov/**", lambda r: r.fulfill(status=500, body="no"))
     page.goto(base)
-    page.wait_for_function('document.getElementById("software-results-count").textContent.startsWith("Could not load")')
+    page.wait_for_function('() => document.getElementById("software-results-count")?.textContent.startsWith("Could not load")')
     page.goto(base + "?system=ledger-pro")
     page.wait_for_function('document.getElementById("software-loading").textContent.startsWith("Could not load")')
     require(page.is_visible("#software-loading"), "A link to a system says so too")
