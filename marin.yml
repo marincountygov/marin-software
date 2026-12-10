@@ -2,6 +2,7 @@ schema: 1
 
 project:
   name: Marin Software
+  description: "Search the County's list of software systems"
   repo: marin-software
   type: app
   owner: County of Marin
@@ -9,7 +10,7 @@ project:
   status: alpha
 
 platform:
-  shell: 3.6.0
+  shell: 3.7.0
 
 deployment:
   target: github-pages

@@ -1,5 +1,7 @@
 # Marin Software
 
+Search the County's list of software systems
+
 Marin Software lets County of Marin staff search the County of Marin's SB272 catalog of enterprise software systems by name, vendor or purpose, and filter by custodian department. It reads the County's public [Enterprise Software Systems](https://data.marincounty.gov/resource/ihh2-e4ix) dataset in the browser. Nothing is stored on a server.
 
 ## Structure
