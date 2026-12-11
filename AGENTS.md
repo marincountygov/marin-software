@@ -15,6 +15,16 @@ This is a static, zero-build MarinOS app made from marin-app-template. It uses t
 - The shell draws the cards (`marinCards`) and a system's page (`?system=`, `marinRecordPage`); `cardOf` and `pageOf` in `assets/app.js` say what is on each. Their layout is Marin UI's ("The page of a thing" in its `docs/components.md`): change it there, not here.
 - A system's id is its name (`assets/systems.js`). The dataset has no id, and the portal's row ids change each time the County publishes it. There is no Compare: the fields are text.
 
+## Outside code
+
+Do not add a library, package, font, GitHub Action, container, outside script or copied code on your own. This goes for people and tools, tests included.
+
+1. Try without it: the browser, Node or Python, the App Shell, Marin UI, or something already on `marin-digital-standards/security/approved-dependencies.json`.
+2. If that does not work, stop. Fill in the request form in `marin-digital-standards/security/dependencies.md` and give it to the platform owner.
+3. Add it only after the list has it, at the exact version listed.
+
+`.github/workflows/shared-checks.yml` checks every pull request against the list. Never change that file, or hide a file from the check, to make it pass.
+
 ## Before finishing
 
 Run `bash scripts/check.sh` and, when Playwright is available, `bash scripts/check.sh --browser`. Do not claim a security or accessibility review that has not happened.
