@@ -27,6 +27,10 @@ From this folder, run `python3 -m http.server 8765 --bind 127.0.0.1` and open `h
 
 Run `bash scripts/check.sh`. No browser tests are included yet; `bash scripts/check.sh` runs the shell, security and syntax checks.
 
+## Home screen
+
+The app can be added to a phone's, tablet's or computer's home screen, where it opens in its own window. After one visit with a connection, its pages open offline, and a notice says what needs a connection. It comes from the shared App Shell (`pwa:` in `marin.yml`).
+
 ## Security
 
 Marin Software follows the [MarinOS security standard](https://github.com/marincountygov/marin-digital-standards/blob/main/security/standard.md). See [`SECURITY.md`](SECURITY.md) to report an issue.
